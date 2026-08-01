@@ -1,0 +1,18 @@
+services:
+  postgres:
+    # postgres:latest is currently 18+
+    image: postgres:latest
+    container_name: demoapp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fernooxplozd
+      POSTGRES_PASSWORD: Ferno12345@
+      POSTGRES_DB: demoapp
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18+ requires mounting the parent directory (not .../data)
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
