@@ -1,0 +1,44 @@
+{
+  "properties": [
+    {
+      "name": "app.security.jwt.secret",
+      "type": "java.lang.String",
+      "description": "HMAC secret used to sign JWT access tokens. Prefer setting via JWT_SECRET env var."
+    },
+    {
+      "name": "app.security.jwt.access-token-expiration-ms",
+      "type": "java.lang.Long",
+      "description": "Access token lifetime in milliseconds.",
+      "defaultValue": 900000
+    },
+    {
+      "name": "app.security.jwt.refresh-token-expiration-ms",
+      "type": "java.lang.Long",
+      "description": "Refresh token lifetime in milliseconds.",
+      "defaultValue": 604800000
+    },
+    {
+      "name": "app.security.jwt.issuer",
+      "type": "java.lang.String",
+      "description": "JWT iss claim value.",
+      "defaultValue": "demoapp"
+    },
+    {
+      "name": "app.security.max-failed-attempts",
+      "type": "java.lang.Integer",
+      "description": "Failed logins before temporary lockout.",
+      "defaultValue": 5
+    },
+    {
+      "name": "app.security.lock-duration-minutes",
+      "type": "java.lang.Integer",
+      "description": "Account lock duration after too many failed logins.",
+      "defaultValue": 15
+    },
+    {
+      "name": "app.security.cors.allowed-origins",
+      "type": "java.lang.String",
+      "description": "Comma-separated allowed CORS origins."
+    }
+  ]
+}

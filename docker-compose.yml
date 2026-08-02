@@ -9,7 +9,8 @@ services:
       POSTGRES_PASSWORD: Ferno12345@
       POSTGRES_DB: demoapp
     ports:
-      - "5432:5432"
+      # Host 5433 → container 5432 (avoids conflict with local Windows Postgres on 5432)
+      - "5433:5432"
     volumes:
       # Postgres 18+ requires mounting the parent directory (not .../data)
       - postgres_data:/var/lib/postgresql
